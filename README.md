@@ -23,7 +23,9 @@ cp .env.example .env     # set OPENROUTER_API_KEY
 scripts/start_mac.sh     # or scripts/start_windows.ps1
 ```
 
-Open http://localhost:8000. Stop with `scripts/stop_mac.sh`.
+Open http://localhost:8000. Stop with `scripts/stop_mac.sh` (the `finally-data`
+volume is kept). Options: `--build` rebuilds the image, `--open` opens the browser.
+Alternatively: `docker compose up --build`.
 
 Without `MASSIVE_API_KEY` the built-in market simulator is used. Set
 `LLM_MOCK=true` for deterministic mock chat responses.
@@ -51,4 +53,3 @@ every 30s and after each trade. Routes: `GET /api/portfolio`,
 `POST /api/portfolio/trade`, `GET /api/portfolio/history`. Only tickers with a
 cached price (watchlist or held) can be traded.
 
-Note: the start/stop scripts, frontend and remaining API routes are not implemented yet.
