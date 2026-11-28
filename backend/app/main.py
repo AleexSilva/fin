@@ -1,19 +1,33 @@
 """FastAPI application: API routes plus static frontend serving."""
 
-from contextlib import asynccontextmanager
+import asyncio
+from contextlib import asynccontextmanager, suppress
 
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 
-from app import config
+from app import config, stream
 from db import init_db
+from market.cache import PriceCache
+from market.factory import create_source
+from market.feed import run_feed
+from market.tickers import watched_tickers
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    """Create and seed the database on startup if needed."""
-    init_db(config.db_path())
+    """Create and seed the database, then run the market data feed."""
+    db_path = config.db_path()
+    init_db(db_path)
+    app.state.price_cache = PriceCache()
+    source = create_source(config.massive_api_key(), config.massive_poll_interval())
+    feed = asyncio.create_task(
+        run_feed(source, app.state.price_cache, lambda: watched_tickers(db_path))
+    )
     yield
+    feed.cancel()
+    with suppress(asyncio.CancelledError):
+        await feed
 
 
 def create_app() -> FastAPI:
@@ -24,6 +38,8 @@ def create_app() -> FastAPI:
     def health() -> dict[str, str]:
         """Health check for Docker and deployment."""
         return {"status": "ok"}
+
+    app.include_router(stream.router)
 
     static = config.static_dir()
     if static.is_dir():

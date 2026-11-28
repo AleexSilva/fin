@@ -40,4 +40,9 @@ The SQLite file is created and seeded on first start at `db/finally.db`
 (override with `DB_PATH`). The frontend export is served from `backend/static/`
 (override with `STATIC_DIR`).
 
+Market data: `backend/market/` holds the simulator and Massive client behind
+one interface, a shared price cache, and the feed task. Prices stream at
+`GET /api/stream/prices` (SSE). `MASSIVE_POLL_INTERVAL` (seconds, default 15)
+sets the Massive polling rate.
+
 Note: the start/stop scripts, frontend and remaining API routes are not implemented yet.

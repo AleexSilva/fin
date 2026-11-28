@@ -15,3 +15,13 @@ def db_path() -> Path:
 def static_dir() -> Path:
     """Frontend export location: STATIC_DIR, default backend/static."""
     return Path(os.environ.get("STATIC_DIR", BACKEND_DIR / "static"))
+
+
+def massive_api_key() -> str | None:
+    """MASSIVE_API_KEY, or None when unset or empty (use the simulator)."""
+    return os.environ.get("MASSIVE_API_KEY", "").strip() or None
+
+
+def massive_poll_interval() -> float:
+    """Seconds between Massive polls: MASSIVE_POLL_INTERVAL, default 15 (free tier)."""
+    return float(os.environ.get("MASSIVE_POLL_INTERVAL", "15"))
