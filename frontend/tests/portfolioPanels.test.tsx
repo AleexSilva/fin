@@ -182,7 +182,7 @@ describe("portfolio panels with live data", () => {
     );
     await waitFor(() => expect(screen.getByTestId("position-AAPL")).toBeInTheDocument());
     act(() =>
-      MockEventSource.last.emit({ ticker: "AAPL", price: 170, previous_price: 200, timestamp: "t", direction: "down" }),
+      MockEventSource.last.emit({ ticker: "AAPL", price: 170, previous_price: 200, timestamp: 1_700_000_000, direction: "down" }),
     );
     expect(screen.getByTestId("position-AAPL")).toHaveTextContent("$170.00");
     expect(screen.getByTestId("position-AAPL")).toHaveTextContent("-5.56%");

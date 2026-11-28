@@ -19,7 +19,7 @@ const tick = (ticker: string, price: number) => ({
   ticker,
   price,
   previous_price: price,
-  timestamp: "t",
+  timestamp: 1_700_000_000,
   direction: "flat" as const,
 });
 
