@@ -28,4 +28,16 @@ Open http://localhost:8000. Stop with `scripts/stop_mac.sh`.
 Without `MASSIVE_API_KEY` the built-in market simulator is used. Set
 `LLM_MOCK=true` for deterministic mock chat responses.
 
-Note: the start/stop scripts and application code are not implemented yet.
+## Backend development
+
+```bash
+cd backend
+uv run pytest                          # unit tests
+uv run uvicorn app.main:app --reload   # http://localhost:8000/api/health
+```
+
+The SQLite file is created and seeded on first start at `db/finally.db`
+(override with `DB_PATH`). The frontend export is served from `backend/static/`
+(override with `STATIC_DIR`).
+
+Note: the start/stop scripts, frontend and remaining API routes are not implemented yet.

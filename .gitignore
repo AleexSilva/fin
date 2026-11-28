@@ -4,3 +4,5 @@ node_modules/
 .venv/
 out/
 __pycache__/
+backend/static/
+.pytest_cache/
