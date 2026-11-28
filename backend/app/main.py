@@ -12,11 +12,12 @@ from market.cache import PriceCache
 from market.factory import create_source
 from market.feed import run_feed
 from market.tickers import watched_tickers
+from portfolio.snapshots import run_snapshots
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    """Create and seed the database, then run the market data feed."""
+    """Create and seed the database, then run the price feed and snapshot tasks."""
     db_path = config.db_path()
     init_db(db_path)
     app.state.price_cache = PriceCache()
@@ -24,10 +25,12 @@ async def lifespan(app: FastAPI):
     feed = asyncio.create_task(
         run_feed(source, app.state.price_cache, lambda: watched_tickers(db_path))
     )
+    snapshots = asyncio.create_task(run_snapshots(db_path, app.state.price_cache))
     yield
-    feed.cancel()
-    with suppress(asyncio.CancelledError):
-        await feed
+    for task in (feed, snapshots):
+        task.cancel()
+        with suppress(asyncio.CancelledError):
+            await task
 
 
 def create_app() -> FastAPI:
