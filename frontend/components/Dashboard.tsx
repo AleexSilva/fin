@@ -1,5 +1,6 @@
 import { Header } from "./Header";
 import { Panel } from "./Panel";
+import { HeatmapContent, PnlContent, PositionsContent, TradeContent } from "./PortfolioPanels";
 
 /**
  * Terminal layout shell. Each Panel is a slot that later beads fill:
@@ -14,11 +15,19 @@ export function Dashboard() {
         <Panel id="chart" title="Chart" />
         <Panel id="chat" title="AI Assistant" className="row-span-4" />
         <div className="grid grid-cols-2 gap-px bg-border">
-          <Panel id="heatmap" title="Portfolio Heatmap" />
-          <Panel id="pnl" title="P&L" />
+          <Panel id="heatmap" title="Portfolio Heatmap">
+            <HeatmapContent />
+          </Panel>
+          <Panel id="pnl" title="P&L">
+            <PnlContent />
+          </Panel>
         </div>
-        <Panel id="positions" title="Positions" />
-        <Panel id="trade" title="Trade" className="col-span-2" />
+        <Panel id="positions" title="Positions">
+          <PositionsContent />
+        </Panel>
+        <Panel id="trade" title="Trade" className="col-span-2">
+          <TradeContent />
+        </Panel>
       </main>
     </div>
   );
