@@ -7,7 +7,8 @@ export interface PriceUpdate {
   ticker: string;
   price: number;
   previous_price: number;
-  timestamp: string;
+  /** Unix epoch seconds (float). */
+  timestamp: number;
   direction: Direction;
 }
 
@@ -48,10 +49,13 @@ export interface PortfolioSnapshot {
   recorded_at: string;
 }
 
+/** GET /api/watchlist entry; price fields are null until the feed prices it. */
 export interface WatchlistItem {
   ticker: string;
   price: number | null;
   previous_price: number | null;
+  timestamp: number | null;
+  direction: Direction | null;
 }
 
 export interface ChatAction {

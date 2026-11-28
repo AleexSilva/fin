@@ -33,7 +33,7 @@ Without `MASSIVE_API_KEY` the built-in market simulator is used. Set
 ```bash
 cd backend
 uv run pytest                          # unit tests
-uv run uvicorn app.main:app --reload   # http://localhost:8000/api/health
+uv run uvicorn app.main:app --reload --env-file ../.env   # http://localhost:8000/api/health
 ```
 
 The SQLite file is created and seeded on first start at `db/finally.db`
@@ -50,5 +50,13 @@ orders (`execute_trade`, reused by the chat flow) and records value snapshots
 every 30s and after each trade. Routes: `GET /api/portfolio`,
 `POST /api/portfolio/trade`, `GET /api/portfolio/history`. Only tickers with a
 cached price (watchlist or held) can be traded.
+
+Chat: `POST /api/chat {message}` calls LiteLLM -> OpenRouter -> Cerebras
+(`openai/gpt-oss-120b`) with structured output, auto-executes the returned
+trades and watchlist changes, stores the exchange in `chat_messages`, and
+returns `{message, trades, watchlist_changes}`. Each action result has `ok` and
+`error`, so failed trades (for example insufficient cash) are reported, not
+raised. `LLM_MOCK=true` returns deterministic replies ("buy 5 AAPL",
+"add PYPL to watchlist") with no API call. A provider failure returns 502.
 
 Note: the start/stop scripts, frontend and remaining API routes are not implemented yet.
