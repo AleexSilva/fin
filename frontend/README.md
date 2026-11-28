@@ -8,6 +8,6 @@ npm test        # vitest component and hook tests
 npm run build   # static export to out/
 ```
 
-- `lib/` types, API client, price state reducer
+- `lib/` types, API client, price state reducer, portfolio math, treemap layout
 - `hooks/` SSE price stream, portfolio polling
-- `components/` dashboard shell (panel slots), header, connection dot
+- `components/` dashboard shell (panel slots), header, connection dot, heatmap, P&L chart, positions table, trade bar

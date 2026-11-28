@@ -2,6 +2,7 @@ import { act, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { Header, liveTotal } from "@/components/Header";
+import { PortfolioProvider } from "@/components/PortfolioProvider";
 import { PriceProvider } from "@/components/PriceProvider";
 import { applyUpdate, emptyPriceState } from "@/lib/prices";
 import type { Portfolio } from "@/lib/types";
@@ -38,7 +39,9 @@ afterEach(() => vi.unstubAllGlobals());
 function renderHeader() {
   return render(
     <PriceProvider>
-      <Header />
+      <PortfolioProvider>
+        <Header />
+      </PortfolioProvider>
     </PriceProvider>,
   );
 }

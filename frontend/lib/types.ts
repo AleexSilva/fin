@@ -36,6 +36,14 @@ export interface TradeRequest {
   side: "buy" | "sell";
 }
 
+/** Filled order returned by POST /api/portfolio/trade. */
+export interface Trade extends TradeRequest {
+  id: string;
+  price: number;
+  executed_at: string;
+  cash_balance: number;
+}
+
 export interface PortfolioSnapshot {
   total_value: number;
   recorded_at: string;

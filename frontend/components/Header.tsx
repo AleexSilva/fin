@@ -1,11 +1,11 @@
 "use client";
 
-import { usePortfolio } from "@/hooks/usePortfolio";
 import { formatUsd } from "@/lib/format";
 import type { PriceState } from "@/lib/prices";
 import type { Portfolio } from "@/lib/types";
 
 import { ConnectionDot } from "./ConnectionDot";
+import { useSharedPortfolio } from "./PortfolioProvider";
 import { usePrices } from "./PriceProvider";
 
 /** Total value with positions marked to the latest streamed prices. */
@@ -30,7 +30,7 @@ function Stat({ label, value, testId }: { label: string; value: string; testId: 
 
 /** Top bar: brand, live portfolio value, cash, connection indicator. */
 export function Header() {
-  const { portfolio } = usePortfolio();
+  const { portfolio } = useSharedPortfolio();
   const { prices, status } = usePrices();
   const total = portfolio ? formatUsd(liveTotal(portfolio, prices)) : "--";
   const cash = portfolio ? formatUsd(portfolio.cash_balance) : "--";
