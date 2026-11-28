@@ -36,11 +36,11 @@ describe("usePriceStream", () => {
 
   it("accumulates price updates", () => {
     const { result } = renderHook(() => usePriceStream());
-    const base = { ticker: "AAPL", previous_price: 190, timestamp: "t", direction: "up" };
+    const base = { ticker: "AAPL", previous_price: 190, timestamp: 1_700_000_000, direction: "up" };
     act(() => MockEventSource.last.emit({ ...base, price: 191 }));
     act(() => MockEventSource.last.emit({ ...base, price: 192 }));
     expect(result.current.prices.latest.AAPL.price).toBe(192);
-    expect(result.current.prices.history.AAPL).toEqual([191, 192]);
+    expect(result.current.prices.history.AAPL.map((p) => p.price)).toEqual([191, 192]);
   });
 
   it("closes the connection on unmount", () => {

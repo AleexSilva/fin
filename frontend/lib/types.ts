@@ -7,7 +7,8 @@ export interface PriceUpdate {
   ticker: string;
   price: number;
   previous_price: number;
-  timestamp: string;
+  /** Unix epoch seconds (float). */
+  timestamp: number;
   direction: Direction;
 }
 
@@ -35,15 +36,26 @@ export interface TradeRequest {
   side: "buy" | "sell";
 }
 
+/** Filled order returned by POST /api/portfolio/trade. */
+export interface Trade extends TradeRequest {
+  id: string;
+  price: number;
+  executed_at: string;
+  cash_balance: number;
+}
+
 export interface PortfolioSnapshot {
   total_value: number;
   recorded_at: string;
 }
 
+/** GET /api/watchlist entry; price fields are null until the feed prices it. */
 export interface WatchlistItem {
   ticker: string;
   price: number | null;
   previous_price: number | null;
+  timestamp: number | null;
+  direction: Direction | null;
 }
 
 export interface ChatAction {
