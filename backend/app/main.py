@@ -6,7 +6,7 @@ from contextlib import asynccontextmanager, suppress
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 
-from app import config, stream, watchlist_routes
+from app import chat_routes, config, stream, watchlist_routes
 from app import portfolio as portfolio_routes
 from db import init_db
 from market.cache import PriceCache
@@ -45,6 +45,7 @@ def create_app() -> FastAPI:
 
     app.include_router(stream.router)
     app.include_router(portfolio_routes.router)
+    app.include_router(chat_routes.router)
     app.include_router(watchlist_routes.router)
 
     static = config.static_dir()

@@ -25,3 +25,8 @@ def massive_api_key() -> str | None:
 def massive_poll_interval() -> float:
     """Seconds between Massive polls: MASSIVE_POLL_INTERVAL, default 15 (free tier)."""
     return float(os.environ.get("MASSIVE_POLL_INTERVAL", "15"))
+
+
+def llm_mock() -> bool:
+    """True when LLM_MOCK=true: use deterministic mock replies, no API call."""
+    return os.environ.get("LLM_MOCK", "").strip().lower() == "true"
