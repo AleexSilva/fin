@@ -30,9 +30,9 @@ export const api = {
   trade: (trade: TradeRequest) => post<Portfolio>("/api/portfolio/trade", trade),
   history: () => request<PortfolioSnapshot[]>("/api/portfolio/history"),
   watchlist: () => request<WatchlistItem[]>("/api/watchlist"),
-  addTicker: (ticker: string) => post<WatchlistItem[]>("/api/watchlist", { ticker }),
+  addTicker: (ticker: string) => post<{ ticker: string }>("/api/watchlist", { ticker }),
   removeTicker: (ticker: string) =>
-    request<WatchlistItem[]>(`/api/watchlist/${encodeURIComponent(ticker)}`, {
+    request<{ ticker: string }>(`/api/watchlist/${encodeURIComponent(ticker)}`, {
       method: "DELETE",
     }),
   chat: (message: string) => post<ChatResponse>("/api/chat", { message }),

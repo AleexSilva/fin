@@ -49,7 +49,7 @@ describe("liveTotal", () => {
       ticker: "AAPL",
       price: 200,
       previous_price: 190,
-      timestamp: "t",
+      timestamp: 1_700_000_000,
       direction: "up",
     });
     expect(liveTotal(portfolio, prices)).toBe(7000);
@@ -75,7 +75,7 @@ describe("Header", () => {
         ticker: "AAPL",
         price: 200,
         previous_price: 190,
-        timestamp: "t",
+        timestamp: 1_700_000_000,
         direction: "up",
       }),
     );
