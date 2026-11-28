@@ -1,0 +1,59 @@
+/** Shared types for the /api/* contract (planning/PLAN.md sections 6 and 8). */
+
+export type Direction = "up" | "down" | "flat";
+
+/** One SSE message from GET /api/stream/prices. */
+export interface PriceUpdate {
+  ticker: string;
+  price: number;
+  previous_price: number;
+  timestamp: string;
+  direction: Direction;
+}
+
+export type ConnectionStatus = "connected" | "reconnecting" | "disconnected";
+
+export interface Position {
+  ticker: string;
+  quantity: number;
+  avg_cost: number;
+  current_price: number;
+  unrealized_pnl: number;
+  pnl_percent: number;
+}
+
+export interface Portfolio {
+  cash_balance: number;
+  total_value: number;
+  unrealized_pnl: number;
+  positions: Position[];
+}
+
+export interface TradeRequest {
+  ticker: string;
+  quantity: number;
+  side: "buy" | "sell";
+}
+
+export interface PortfolioSnapshot {
+  total_value: number;
+  recorded_at: string;
+}
+
+export interface WatchlistItem {
+  ticker: string;
+  price: number | null;
+  previous_price: number | null;
+}
+
+export interface ChatAction {
+  type: "trade" | "watchlist";
+  [key: string]: unknown;
+}
+
+export interface ChatResponse {
+  message: string;
+  trades: TradeRequest[];
+  watchlist_changes: { ticker: string; action: "add" | "remove" }[];
+  actions: ChatAction[];
+}
