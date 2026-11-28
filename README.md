@@ -45,4 +45,10 @@ one interface, a shared price cache, and the feed task. Prices stream at
 `GET /api/stream/prices` (SSE). `MASSIVE_POLL_INTERVAL` (seconds, default 15)
 sets the Massive polling rate.
 
+Portfolio: `backend/portfolio/` values positions at cache prices, executes market
+orders (`execute_trade`, reused by the chat flow) and records value snapshots
+every 30s and after each trade. Routes: `GET /api/portfolio`,
+`POST /api/portfolio/trade`, `GET /api/portfolio/history`. Only tickers with a
+cached price (watchlist or held) can be traded.
+
 Note: the start/stop scripts, frontend and remaining API routes are not implemented yet.
